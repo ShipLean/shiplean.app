@@ -452,3 +452,12 @@ section.tight { padding: 64px 0; }
   .compare tbody th { width: 28%; }
   .steps li { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 14px; }
 }
+.factory { list-style: none; counter-reset: f; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.factory li { counter-increment: f; position: relative; padding: 22px; border-radius: 14px; background: var(--color-surface); border: 1px solid var(--color-border); }
+.factory li::before { content: counter(f); position: absolute; top: 18px; right: 18px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--color-accent-soft); color: var(--color-accent); }
+.factory svg { width: 20px; height: 20px; color: var(--color-accent); }
+.factory h3 { margin: 14px 0 6px; font-size: 16px; letter-spacing: -.01em; }
+.factory p { margin: 0; font-size: 14px; color: var(--color-muted); line-height: 1.5; }
+.factory-note { margin: 22px auto 0; max-width: 720px; text-align: center; color: var(--color-muted); font-size: 15.5px; }
+@media (max-width: 1100px) { .factory { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .factory { grid-template-columns: minmax(0, 1fr); } }
