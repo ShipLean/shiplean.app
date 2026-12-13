@@ -461,3 +461,24 @@ section.tight { padding: 64px 0; }
 .factory-note { margin: 22px auto 0; max-width: 720px; text-align: center; color: var(--color-muted); font-size: 15.5px; }
 @media (max-width: 1100px) { .factory { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .factory { grid-template-columns: minmax(0, 1fr); } }
+
+/* Video: a picture until the visitor presses play, then the YouTube player. */
+.video { max-width: 960px; margin: 48px auto 0; }
+.video-play, .video-frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden;
+  border: 1px solid var(--color-border); border-radius: 14px; background: #171e2d; box-shadow: var(--shadow-raised);
+}
+.video-play { cursor: pointer; }
+.video-play:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+.video-play img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-btn {
+  position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--color-accent-fg); background: var(--color-accent);
+  box-shadow: 0 8px 30px rgb(0 0 0 / .4); transition: transform .2s ease;
+}
+.video-btn svg { width: 38px; height: 38px; }
+.video-play:hover .video-btn { transform: scale(1.06); }
+.video figcaption { margin-top: 14px; text-align: center; font-size: 13px; color: var(--color-muted); }
+.video figcaption a { color: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) { .video-btn { transition: none; } }
+@media (max-width: 640px) { .video-btn { width: 56px; height: 56px; } .video-btn svg { width: 28px; height: 28px; } }

@@ -90,7 +90,7 @@
       <p class="lede">ShipLean is a free, open-source planning tool you host yourself. Rank a backlog, run a Kanban board, plan sprints or mix them, and see which sprint each backlog item is likely to land in. Connect Claude Code, Cursor or Claude Desktop over MCP and your agents can plan, pick up and report work on the same backlog, with their name on every change they make.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://docs.shiplean.app">Read the docs</a><a class="btn btn-ghost" href="https://github.com/ShipLean/ShipLean"><svg><use href="#i-gh"/></svg>View on GitHub</a>
-        <a class="btn btn-ghost" href="#tour">Take the tour<svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#video">Watch the video<svg><use href="#i-arrow"/></svg></a>
       </div>
       <div class="fine">
         <span><svg><use href="#i-check"/></svg>Free and open source</span>
@@ -129,6 +129,24 @@
     </div>
     <div class="stage-fade"></div>
   </div>
+
+  <!-- ================= VIDEO ================= -->
+  <section id="video" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="sec-head center">
+        <div class="eyebrow">Video</div>
+        <h2>Follow one idea from meeting to&nbsp;retro.</h2>
+        <p>Three and a half minutes on how a team and its agents shape, plan, build and review a Feature in ShipLean.</p>
+      </div>
+      <figure class="video">
+        <button type="button" class="video-play" data-yt="fJT1YscI-hA" data-title="ShipLean: one place where your agents find out what to build" aria-label="Play the ShipLean video, 3 minutes 30 seconds, from YouTube">
+          <img src="intro-video.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="video-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        <figcaption>The video loads from YouTube when you press play. <a href="https://youtu.be/fJT1YscI-hA">Watch it on YouTube</a>.</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- ================= WHY ================= -->
   <section id="why">
@@ -665,6 +683,18 @@
       try { localStorage.setItem('shiplean-theme', root.dataset.theme); } catch {}
     });
   })();
+
+  // Video: nothing loads from YouTube until the visitor presses play.
+  document.querySelectorAll('.video-play').forEach(button => button.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0`;
+    player.title = button.dataset.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.className = 'video-frame';
+    button.replaceWith(player);
+    player.focus();
+  }));
 
   // Tour tabs
   document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
