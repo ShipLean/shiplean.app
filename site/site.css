@@ -394,7 +394,7 @@
   .minis.also { margin-top: 40px; }
   .minis.also + .minis { margin-top: 14px; }
   .crop.jira img { object-position: left top; transform: scale(1.19); transform-origin: 100% 0%; }
-  .crop.dreview img { object-position: 100% 0; transform: scale(1.12); transform-origin: 100% 0%; }
+  .crop.dreview img { object-position: 100% 0; transform: scale(1.07); transform-origin: 100% 0%; }
   .crop.end img { transform: scale(1.75); transform-origin: 50% 50%; }
 
 /* ---------- Sub-pages (jira-alternative, mcp, self-hosted, vs/...) ---------- */
