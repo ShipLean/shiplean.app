@@ -582,6 +582,25 @@
         </div>
       </div>
 
+      <!-- ================= RITUALS (held until ShipLean#234 and agent-relay#12 are released) ================= -->
+      <div id="rituals" style="margin-top:120px">
+        <div class="sec-head center">
+          <div class="eyebrow">Rituals<span class="new-tag">New</span></div>
+          <h2>Recurring chores, run on a schedule and kept on record.</h2>
+          <p>The dependency check and the pull requests nobody reviewed get done by whoever remembers. A ritual is a prompt a project saves once and an agent runs on a schedule, such as a nightly dependency check or a Monday sweep of stale pull requests. Every run, what it did and any question it asked is listed in ShipLean.</p>
+        </div>
+        <div class="frame" style="margin-top:40px">
+          <img class="only-light" src="shots/rituals-light.webp" alt="The Rituals page: a table of rituals with their schedule, the next run in local time and UTC, the last run's state and closing message, and a switch to turn each one on or off" loading="lazy" width="1280" height="483">
+          <img class="only-dark" src="shots/rituals-dark.webp" alt="The Rituals page, dark" loading="lazy" width="1280" height="483">
+        </div>
+        <div class="minis" style="margin-top:28px">
+          <div class="mini"><svg><use href="#i-sprint"/></svg><h4>Your time zone</h4><p>Pick every day, certain weekdays, a day of the month or every few hours, in your own zone. A ritual runs at most once an hour.</p></div>
+          <div class="mini"><svg><use href="#i-check"/></svg><h4>Questions wait for you</h4><p>When the agent asks something, the run says Needs input. Later runs are skipped until an admin replies or stops it.</p></div>
+          <div class="mini"><svg><use href="#i-shield"/></svg><h4>Off until you turn it on</h4><p>A project admin turns Rituals on in Project settings, and it needs an agent connection. Members can see rituals and their runs.</p></div>
+          <div class="mini"><svg><use href="#i-list"/></svg><h4>Starters, and what Backlog tidy needs</h4><p>Dependency check, Stale pull request sweep and Backlog tidy fill in the form for you. A ritual can't read or change ShipLean's items unless whoever runs the agent relay gives it ShipLean's MCP, and Backlog tidy needs that.</p></div>
+        </div>
+      </div>
+
       <div class="sec-head center also-new">
         <div class="eyebrow">Also new</div>
         <h2>More that has landed since version 1.</h2>
