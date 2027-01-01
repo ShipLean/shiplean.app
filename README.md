@@ -30,7 +30,7 @@ npx wrangler pages deploy site --project-name shiplean --branch main
 
 ## The findings function
 
-Apps built with ShipLean's Findings libraries post feature counts to `https://shiplean.app/v1/findings`. [`functions/v1/findings.js`](functions/v1/findings.js) passes each `POST` on to `https://prod.shiplean.app/v1/findings` with the body and four headers: `Content-Type`, `Origin`, `User-Agent` and `Accept-Language`. It sends no cookie and needs no secret. It answers with the status and body it gets back, and with 502 if production can't be reached. Any other method gets 405. Every other path is a static file.
+Apps built with ShipLean's Findings libraries post feature counts to `https://shiplean.app/v1/findings`. [`functions/v1/findings.js`](functions/v1/findings.js) passes each `POST` on to `https://prod.shiplean.app/v1/findings` with the body and four headers: `Content-Type`, `Origin`, `User-Agent` and `Accept-Language`. It sends no cookie and needs no secret. It answers with the status and body it gets back. It answers 413 without forwarding when `Content-Length` is over 65,536 bytes, 502 if production can't be reached or answers with a redirect, and 504 if production takes more than 10 seconds. Any other method gets 405. Every answer has `Access-Control-Allow-Origin: *`. Every other path is a static file.
 
 The free plan allows 100,000 function requests a day, counted across the whole Cloudflare account, and the count resets at midnight UTC. Set the Pages project to **fail open** for that limit (**Settings → Runtime → Fail open / closed**), so the site stays up when the requests run out. Counts sent after that are lost until the reset.
 

@@ -35,20 +35,31 @@
 <p>Findings counts which features of an app get used. An app built with a Findings library sends the counts to <code>shiplean.app</code>, which passes them on to the ShipLean instance run by the ShipLean project. An app can be set to send them to another address. The libraries do not ask each user before sending, so if you want this turned off, ask whoever runs the app.</p>
 <p>The app sends:</p>
 <ul>
-<li>its name and the version of the library;</li>
-<li>the name of each feature or tool that was used, and when;</li>
+<li>its name, and the name and version of the library;</li>
+<li>the name of each feature or tool that was used, when, and the time the app sent it;</li>
 <li>any number or short labels the app attaches to that use;</li>
 <li>your user id in the app, if the app provides one;</li>
 <li>the domain the app runs on;</li>
 <li>from a web page, the <code>User-Agent</code> and <code>Accept-Language</code> headers your browser sends;</li>
-<li>for a tool called by an AI agent, whether the call worked, how long it took and the name the agent's software gives itself.</li>
+<li>for a tool called by an AI agent, whether the call worked, how long it took, and what the agent's software says about itself: its name, its originator and its own <code>User-Agent</code>.</li>
 </ul>
-<p>The instance stores these counts only when one of its projects collects findings under the app's name, and members of that project can see them. It keeps the names, times, numbers, labels, domain and call results. From the headers it keeps the browser, operating system, type of device, preferred language and the agent's name.</p>
-<p>Your user id is stored only as a one-way hash, which lets uses by the same person be counted once. The id itself, your IP address and the full <code>User-Agent</code> are not stored or logged. The IP address is used to limit how many requests one sender can make.</p>
-<p>Each app chooses its own feature names and labels, so what they say depends on the app. Single events are deleted after 13 months. The list of feature names and domains a project has received is kept longer.</p>
+<p>The instance stores these counts only when one of its projects collects findings under the app's name, and members of that project can see them. For each use it keeps:</p>
+<ul>
+<li>the project, and the name and version of the library;</li>
+<li>the name of the feature or tool, and whether it came from a web page or a tool call;</li>
+<li>when it happened and when it arrived;</li>
+<li>the number and labels;</li>
+<li>the domain;</li>
+<li>for a tool call, whether it worked and how long it took;</li>
+<li>for a tool call, the agent's name without its version, taken from what the agent's software said about itself;</li>
+<li>from the headers, the browser, operating system, type of device and preferred language;</li>
+<li>a one-way hash of your user id, which lets uses by the same person be counted once.</li>
+</ul>
+<p>ShipLean does not store or log your user id itself, your IP address or a full <code>User-Agent</code>. It uses the IP address to limit how many requests one sender can make, and its logs record only the project, whether the counts came from a web page or tool calls, how many there were and how the request was answered. Requests pass through Cloudflare, which may process your IP address on the way, as described under <a href="#website">Website and security</a>.</p>
+<p>Each app chooses its own feature names and labels, so what they say depends on the app. Single events are deleted after 13 months. The list of feature names and domains a project has received has no end date: it is kept for good.</p>
 <h2>Retention and your choices</h2>
 <p>The operator of your ShipLean instance controls retention, backups and deletion of instance data. Contact that operator to request access to, correction of or deletion of your information. Removing an integration or content from an instance may not remove copies retained by an external service or in backups; ask the operator about its retention practices.</p>
-<h2>Website and security</h2>
+<h2 id="website">Website and security</h2>
 <p>The ShipLean website is hosted using Cloudflare. Requests to the site may be processed by Cloudflare and may include technical information such as IP address and request details for delivery and security. The website can save your selected light or dark theme in your browser's local storage.</p>
 <p>The video on the home page comes from YouTube. Nothing loads from YouTube until you press play. After that, YouTube's privacy-enhanced player runs under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 <h2>Changes and contact</h2>

@@ -24,6 +24,7 @@ before(async () => {
         headers: request.headers,
         body: Buffer.concat(chunks).toString(),
       });
+      if (reply.never) return;
       response.writeHead(reply.status, reply.headers);
       response.end(reply.body);
     });
@@ -32,7 +33,10 @@ before(async () => {
   upstream = `http://127.0.0.1:${server.address().port}/v1/findings`;
 });
 
-after(() => server.close());
+after(() => {
+  server.closeAllConnections();
+  server.close();
+});
 
 beforeEach(() => {
   received = [];
@@ -50,11 +54,11 @@ afterEach(() => {
   globalThis.fetch = realFetch;
 });
 
-function send({ method = "POST", headers = {}, env = { FINDINGS_UPSTREAM: upstream } } = {}) {
+function send({ method = "POST", headers = {}, body = batch, env = { FINDINGS_UPSTREAM: upstream } } = {}) {
   const request = new Request("https://site.test/v1/findings", {
     method,
     headers,
-    body: method === "POST" ? batch : undefined,
+    body: method === "POST" ? body : undefined,
   });
   return onRequest({ request, env });
 }
@@ -108,6 +112,71 @@ test("passes a 429 back with its CORS header", async () => {
   assert.equal(answer.status, 429);
   assert.equal(answer.headers.get("Access-Control-Allow-Origin"), "*");
   assert.equal(await answer.text(), "slow down");
+});
+
+test("adds the CORS header to an error that came without one", async () => {
+  reply = { status: 503, headers: {}, body: "unavailable" };
+
+  const answer = await send({ headers: sentHeaders });
+
+  assert.equal(answer.status, 503);
+  assert.equal(answer.headers.get("Access-Control-Allow-Origin"), "*");
+  assert.equal(await answer.text(), "unavailable");
+});
+
+test("forwards a body of 65,536 bytes", async () => {
+  const body = "x".repeat(65_536);
+
+  const answer = await send({ headers: { ...sentHeaders, "Content-Length": "65536" }, body });
+
+  assert.equal(answer.status, 204);
+  assert.equal(received[0].body.length, 65_536);
+});
+
+test("answers 413 to a body of 65,537 bytes and sends nothing on", async () => {
+  const body = "x".repeat(65_537);
+
+  const answer = await send({ headers: { ...sentHeaders, "Content-Length": "65537" }, body });
+
+  assert.equal(answer.status, 413);
+  assert.equal(answer.headers.get("Access-Control-Allow-Origin"), "*");
+  assert.deepEqual(fetched, []);
+});
+
+test("leaves a long body of unstated length to the collector", async () => {
+  reply = { status: 413, headers: {} };
+
+  const answer = await send({ headers: sentHeaders, body: "x".repeat(65_537) });
+
+  assert.equal(answer.status, 413);
+  assert.equal(received[0].body.length, 65_537);
+});
+
+test("answers 502 when the sender's body cannot be read", async () => {
+  const request = {
+    method: "POST",
+    headers: new Headers(sentHeaders),
+    arrayBuffer: () => Promise.reject(new TypeError("connection lost")),
+  };
+
+  const answer = await onRequest({ request, env: { FINDINGS_UPSTREAM: upstream } });
+
+  assert.equal(answer.status, 502);
+  assert.equal(answer.headers.get("Access-Control-Allow-Origin"), "*");
+  assert.deepEqual(fetched, []);
+});
+
+test("answers 504 when production takes more than 10 seconds", { timeout: 2000 }, async (t) => {
+  const realTimeout = AbortSignal.timeout.bind(AbortSignal);
+  const limit = t.mock.method(AbortSignal, "timeout", () => realTimeout(100));
+  reply = { never: true };
+
+  const answer = await send({ headers: sentHeaders });
+
+  assert.deepEqual(limit.mock.calls.map((call) => call.arguments), [[10_000]]);
+  assert.equal(received.length, 1);
+  assert.equal(answer.status, 504);
+  assert.equal(answer.headers.get("Access-Control-Allow-Origin"), "*");
 });
 
 test("answers 502 with the CORS header when production is down", async () => {
