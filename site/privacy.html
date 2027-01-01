@@ -22,7 +22,7 @@
 <header class="nav"><div class="wrap"><a class="brand" href="/">ShipLean</a><div class="nav-spacer"></div><a href="https://docs.shiplean.app">Docs</a></div></header>
 <main class="policy">
 <h1>Privacy policy</h1>
-<p>Last updated: 20 December 2026</p>
+<p>Last updated: 1 January 2027</p>
 <p>ShipLean is open-source software that organisations can host themselves. This policy describes the ShipLean website and how the ShipLean software handles information, including when a project connects a YouTube channel. The organisation operating a self-hosted instance controls its configuration and data and may have its own privacy policy.</p>
 <h2>Information in a ShipLean instance</h2>
 <p>An instance can store account information such as names and email addresses, project membership, work items, comments, attachments, sprint data and other information that users enter or import. Depending on how the operator configures sign-in, an identity provider may supply account information. Instance operators decide where the database, attachments, backups and logs are stored and how long they are retained.</p>
@@ -31,9 +31,35 @@
 <p>A project administrator can choose to connect a YouTube channel using Google's authorization screen. ShipLean requests permission to manage YouTube content using the <code>youtube.force-ssl</code> scope. This permission is broader than uploading: it can allow access to, changes to and deletion of YouTube content. ShipLean uses it to identify the connected channel, upload sprint demo videos and videos an agent publishes from a work item, read the uploaded videos' visibility and run a connection check that uploads and attempts to delete a small test video.</p>
 <p>When a demo or another video is forwarded, ShipLean sends the video, its title, description and chosen visibility to YouTube, along with any tags, category, language, playlist and thumbnail the agent set. ShipLean stores channel and connection information and a protected authorization token on the instance so it can upload future videos. The instance also retains its own copy of the video as an attachment. YouTube processes uploaded content under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
 <p>A project administrator can disconnect the channel in <strong>Project settings → Demos → YouTube</strong>. ShipLean attempts to revoke the Google authorization and clears the stored token. If Google does not confirm revocation, remove ShipLean's access in your <a href="https://myaccount.google.com/permissions">Google account connections</a>. Disconnecting does not delete videos already uploaded to YouTube or the copies stored in ShipLean; delete those separately using YouTube Studio and the instance's own data management processes.</p>
+<h2>Findings: feature counts from apps</h2>
+<p>Findings counts which features of an app get used. An app built with a Findings library sends the counts to <code>shiplean.app</code>, which passes them on to the ShipLean instance run by the ShipLean project. An app can be set to send them to another address. The libraries do not ask each user before sending, so if you want this turned off, ask whoever runs the app.</p>
+<p>The app sends:</p>
+<ul>
+<li>its name, and the name and version of the library;</li>
+<li>the name of each feature or tool that was used, when, and the time the app sent it;</li>
+<li>any number or short labels the app attaches to that use;</li>
+<li>your user id in the app, if the app provides one;</li>
+<li>the domain the app runs on;</li>
+<li>from a web page, the <code>User-Agent</code> and <code>Accept-Language</code> headers your browser sends;</li>
+<li>for a tool called by an AI agent, whether the call worked, how long it took, and what the agent's software says about itself: its name, its originator and its own <code>User-Agent</code>.</li>
+</ul>
+<p>The instance stores these counts only when one of its projects collects findings under the app's name, and members of that project can see them. For each use it keeps:</p>
+<ul>
+<li>the project, and the name and version of the library;</li>
+<li>the name of the feature or tool, and whether it came from a web page or a tool call;</li>
+<li>when it happened and when it arrived;</li>
+<li>the number and labels;</li>
+<li>the domain;</li>
+<li>for a tool call, whether it worked and how long it took;</li>
+<li>for a tool call, the agent's name without its version, taken from what the agent's software said about itself;</li>
+<li>from the headers, the browser, operating system, type of device and preferred language;</li>
+<li>a one-way hash of your user id, which lets uses by the same person be counted once.</li>
+</ul>
+<p>ShipLean does not store or log your user id itself, your IP address or a full <code>User-Agent</code>. It uses the IP address to limit how many requests one sender can make, and its logs record only the project, whether the counts came from a web page or tool calls, how many there were and how the request was answered. Requests pass through Cloudflare, which may process your IP address on the way, as described under <a href="#website">Website and security</a>.</p>
+<p>Each app chooses its own feature names and labels, so what they say depends on the app. Single events are deleted after 13 months. The list of feature names and domains a project has received has no end date: it is kept for good.</p>
 <h2>Retention and your choices</h2>
 <p>The operator of your ShipLean instance controls retention, backups and deletion of instance data. Contact that operator to request access to, correction of or deletion of your information. Removing an integration or content from an instance may not remove copies retained by an external service or in backups; ask the operator about its retention practices.</p>
-<h2>Website and security</h2>
+<h2 id="website">Website and security</h2>
 <p>The ShipLean website is hosted using Cloudflare. Requests to the site may be processed by Cloudflare and may include technical information such as IP address and request details for delivery and security. The website can save your selected light or dark theme in your browser's local storage.</p>
 <p>The video on the home page comes from YouTube. Nothing loads from YouTube until you press play. After that, YouTube's privacy-enhanced player runs under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 <h2>Changes and contact</h2>

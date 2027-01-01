@@ -1,12 +1,13 @@
 name: Deploy site
 
-# Publishes site/ to the Cloudflare Pages project `shiplean` (shiplean.app)
+# Publishes site/ and functions/ to the Cloudflare Pages project `shiplean` (shiplean.app)
 # on every push to main, which includes merged pull requests.
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
+      - "functions/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
